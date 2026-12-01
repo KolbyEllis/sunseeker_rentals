@@ -44,9 +44,60 @@
     "appfolioId": "37e18679-4561-4b40-aac5-9d94cfc4abf3",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/37e18679-4561-4b40-aac5-9d94cfc4abf3",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:12.953Z",
+    "lastSyncedAt": "2026-12-01T01:01:33.183Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=37e18679-4561-4b40-aac5-9d94cfc4abf3&source=Website",
     "unpostedAt": "2026-11-04T23:12:21.193Z"
+  },
+  {
+    "slug": "3933-n-125th-dr-avondale-az-85392",
+    "address": "3933 N 125th Dr, Avondale, AZ 85392",
+    "city": "Avondale",
+    "marketingTitle": "Newer flooring and paint! Highly sought after area!",
+    "description": "Come see his charming 3 bedroom, 2 bathroom home in the highly sought after area of Avondale, AZ. This newly renovated house features newer interior paint, LVP flooring, and newer carpet in the bedrooms. The complete new kitchen boasts stainless steel appliances, perfect for cooking and entertaining. Conveniently located near shopping centers, this home offers both comfort and convenience. Don't miss out on the opportunity to make this beautifully updated house your new home!  $1700 security deposit, $400 cleaning deposit, $20 monthly admin fee. No pets. Tenant must maintain tenant insurance during their tenancy.",
+    "beds": "3",
+    "baths": "2",
+    "sqft": "1327",
+    "rent": "$1,795",
+    "rentalTerms": [
+      "Rent: $1,795",
+      "Security Deposit: $1,700",
+      "Available Now"
+    ],
+    "petPolicy": [
+      "Cats not allowed",
+      "Dogs not allowed"
+    ],
+    "photos": [
+      "https://images.cdn.appfolio.com/sunseeker/images/e6f1e20b-57a2-4cd0-912c-cef88f059696/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/d4ac0627-1ee3-4955-af69-4a451159fbac/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/213038f5-29a6-4617-aae0-626cc7ed843e/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/d0e1b923-b305-425b-8e5a-f6fb0aa0cbdd/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/3e163595-c6db-4c6b-9973-95faa046064c/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/c533b377-98cb-4b4e-97e5-c516c5a0f5cf/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/6e4e8694-2c95-44f2-975a-959fa22ae953/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/7c224505-2458-4b74-b18e-95f68b0d9641/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/43c4aaa6-9094-4a3c-ad31-e39ea99d3520/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/b1bf3338-4dd0-48a6-a0f7-984759c76e10/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/589d5f83-d573-471b-ab50-a3333116bf5a/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/51dbcdd4-3f84-482d-bc58-8e9a928ca721/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/e3ed1e31-640f-4d08-a783-7fe917e220d2/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/c431017b-dc91-4639-8fab-a50ad48a4f0a/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/0fb6dea0-282c-4c77-8cb3-239aba1fc385/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/c7f06a6b-4911-4e06-8eaf-8bb1ff0fe146/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/6ac2e91c-d426-411e-956c-af941beb8d82/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/6c215f3b-4dd2-4996-ad96-e6ab3f17a3ab/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/53a7ce5e-7370-433b-8400-a1da091c7281/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/4a6f6f5b-4f73-4909-bc48-e041350e3bd4/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/9044eaa5-1e2b-4c82-9fd0-0a5992c2e68e/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/62dfe9d3-cff7-4858-8ddb-8f6148518f59/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/b88a86f5-194c-40a4-adef-0ead94c79aff/large.jpg"
+    ],
+    "photoCount": 23,
+    "appfolioId": "25e9e479-4ee8-4696-a7db-d977c659663f",
+    "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/25e9e479-4ee8-4696-a7db-d977c659663f",
+    "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=25e9e479-4ee8-4696-a7db-d977c659663f&source=Website",
+    "currentlyPosted": true,
+    "lastSyncedAt": "2026-12-01T01:01:30.841Z"
   },
   {
     "slug": "2515-n-148th-dr-goodyear-az-85395",
@@ -395,7 +446,7 @@
     "appfolioId": "e3e28ea5-fa22-4fff-9674-37fd432259ea",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/e3e28ea5-fa22-4fff-9674-37fd432259ea",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:12.331Z",
+    "lastSyncedAt": "2026-12-01T01:01:32.469Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=e3e28ea5-fa22-4fff-9674-37fd432259ea&source=Website"
   },
   {
@@ -509,7 +560,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/da829224-4cae-4af9-ba73-67c787b03b4a",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=da829224-4cae-4af9-ba73-67c787b03b4a&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:14.474Z"
+    "lastSyncedAt": "2026-12-01T01:01:34.324Z"
   },
   {
     "slug": "946-s-166th-ave-goodyear-az-85338",
@@ -1091,7 +1142,7 @@
     "appfolioId": "3001aab4-c18a-4a95-9978-0e8df7bb05da",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/3001aab4-c18a-4a95-9978-0e8df7bb05da",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:15.114Z",
+    "lastSyncedAt": "2026-12-01T01:01:35.050Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=3001aab4-c18a-4a95-9978-0e8df7bb05da&source=Website"
   },
   {
@@ -1199,7 +1250,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/0170d27f-c48a-4d76-8113-373448fd56a1",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=0170d27f-c48a-4d76-8113-373448fd56a1&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:13.263Z"
+    "lastSyncedAt": "2026-12-01T01:01:33.571Z"
   },
   {
     "slug": "12523-w-estero-ln-litchfield-park-az-85340",
@@ -1253,7 +1304,7 @@
     "appfolioId": "0cad3744-a6f6-43a8-8626-c3a7de5e8bc0",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/0cad3744-a6f6-43a8-8626-c3a7de5e8bc0",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:14.796Z",
+    "lastSyncedAt": "2026-12-01T01:01:34.636Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=0cad3744-a6f6-43a8-8626-c3a7de5e8bc0&source=Website",
     "unpostedAt": "2026-10-01T22:20:37.062Z"
   },
@@ -1385,8 +1436,9 @@
     "appfolioId": "f7f24d0c-7d1f-4ebc-ad37-8e10cd02f416",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/f7f24d0c-7d1f-4ebc-ad37-8e10cd02f416",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=f7f24d0c-7d1f-4ebc-ad37-8e10cd02f416&source=Website",
-    "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:13.651Z"
+    "currentlyPosted": false,
+    "lastSyncedAt": "2026-11-30T06:10:13.651Z",
+    "unpostedAt": "2026-12-01T01:01:35.300Z"
   },
   {
     "slug": "11210-w-filmore-st-avondale-az-85392",
@@ -1401,7 +1453,7 @@
     "rentalTerms": [
       "Rent: $2,150",
       "Security Deposit: $2,000",
-      "Available 12/1/26"
+      "Available Now"
     ],
     "petPolicy": [
       "Cats not allowed",
@@ -1438,7 +1490,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/afc8c317-b9a3-4e6e-b30a-671b477c38f8",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=afc8c317-b9a3-4e6e-b30a-671b477c38f8&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:11.622Z"
+    "lastSyncedAt": "2026-12-01T01:01:31.693Z"
   },
   {
     "slug": "12933-w-fleetwood-ln-glendale-az-85307",
@@ -1917,7 +1969,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/c10941c8-32db-4e08-ace3-7988923cfb5d",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=c10941c8-32db-4e08-ace3-7988923cfb5d&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:14.168Z"
+    "lastSyncedAt": "2026-12-01T01:01:33.955Z"
   },
   {
     "slug": "15857-w-moreland-st-goodyear-az-85338",
@@ -2102,7 +2154,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/863b3801-cacc-404b-8183-3861e4175749",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=863b3801-cacc-404b-8183-3861e4175749&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:11.308Z"
+    "lastSyncedAt": "2026-12-01T01:01:31.293Z"
   },
   {
     "slug": "10454-w-pasadena-ave-glendale-az-85307",
@@ -2211,7 +2263,7 @@
     "appfolioId": "70627650-29ad-4a27-826b-f2651a040457",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/70627650-29ad-4a27-826b-f2651a040457",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:12.641Z",
+    "lastSyncedAt": "2026-12-01T01:01:32.781Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=70627650-29ad-4a27-826b-f2651a040457&source=Website",
     "unpostedAt": "2026-11-03T22:54:14.201Z"
   },
@@ -2275,7 +2327,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/818bdb44-d087-4d20-97cb-79d92b084750",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=818bdb44-d087-4d20-97cb-79d92b084750&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-11-30T06:10:11.947Z"
+    "lastSyncedAt": "2026-12-01T01:01:32.074Z"
   },
   {
     "slug": "13410-w-watson-lane-surprise-az-85379",
