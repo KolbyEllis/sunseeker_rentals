@@ -20,8 +20,8 @@ permalink: 'vendors/work-orders/'
         <div class="cs-content">
             <span class="cs-topper">Vendors</span>
             <h2 class="cs-title">Assigned properties and payment status</h2>
-            <p class="cs-text">This list is meant to show the properties assigned to you, the work order, the job status, whether that job is awaiting payment or has been paid, and a date.</p>
-            <p class="cs-text">The rows below are sample data for the layout. They are not real properties, jobs, or payments.</p>
+            <p class="cs-text">This list is meant to show the properties assigned to you, the work order, one status, and a date.</p>
+            <p class="cs-text">The rows below are sample data for the layout. They are not real properties, jobs, or payments. Each row has one state: paid, awaiting payment after the job is done, or overdue because the job is not finished.</p>
         </div>
 
         <div class="cs-table-wrap">
@@ -49,12 +49,16 @@ permalink: 'vendors/work-orders/'
                                 {% endif %}
                             </td>
                             <td data-label="Payment">
-                                {% if job.payment == "Paid" %}
+                                {% if job.jobStatus == "Overdue" %}
+                                    —
+                                {% elif job.payment == "Paid" %}
                                     <span class="cs-status cs-status-paid">{{ job.payment }}</span>
                                 {% elif job.payment == "Awaiting payment" %}
                                     <span class="cs-status cs-status-waiting">{{ job.payment }}</span>
-                                {% else %}
+                                {% elif job.payment %}
                                     {{ job.payment }}
+                                {% else %}
+                                    —
                                 {% endif %}
                             </td>
                             <td data-label="Date">{{ job.date }}</td>
@@ -69,7 +73,7 @@ permalink: 'vendors/work-orders/'
             </table>
         </div>
 
-        <p class="cs-note">These rows are sample data so the layout can be reviewed. Green is paid, yellow is awaiting payment, and red is overdue on the job status. The site still cannot receive AppFolio’s scheduled report emails, and it has no private store or vendor sign-in. Resident names and phone numbers are not shown. Do not replace these samples with a real report file. Anything committed here is published.</p>
+        <p class="cs-note">These rows are sample data so the layout can be reviewed. Green is paid. Yellow is awaiting payment, and that job is already done. Red is overdue, and that job is not finished. A row is never both overdue and awaiting payment. The site still cannot receive AppFolio’s scheduled report emails, and it has no private store or vendor sign-in. Resident names and phone numbers are not shown. Do not replace these samples with a real report file. Anything committed here is published.</p>
         <a class="cs-back" href="/vendors/">Back to invoice upload</a>
     </div>
 </section>
