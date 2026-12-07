@@ -177,4 +177,88 @@
     }
 }
 
+/* Work order list. Rows stay empty until a private store can hold report email. */
+@media only screen and (min-width: 0rem) {
+    #vendor-work-orders {
+        padding: var(--sectionPadding);
+        background-color: #fff;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .cs-content {
+            width: 100%;
+            max-width: (738/16rem);
+            text-align: left;
+        }
+
+        .cs-topper {
+            color: var(--primary);
+        }
+
+        .cs-title {
+            margin: 0 0 (12/16rem);
+        }
+
+        .cs-text {
+            margin: 0 0 (16/16rem);
+            color: var(--bodyTextColor);
+            line-height: 1.5em;
+        }
+
+        .cs-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .cs-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: (12/16rem) (10/16rem);
+            border-bottom: 1px solid #e4e4e4;
+            color: var(--bodyTextColor);
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            color: var(--headerColor);
+            font-weight: 700;
+        }
+
+        .cs-empty {
+            color: var(--bodyTextColor);
+        }
+
+        .cs-note {
+            width: 100%;
+            max-width: (738/16rem);
+            margin: 0;
+            padding: (16/16rem) (20/16rem);
+            background: #f6f1eb;
+            border-radius: (12/16rem);
+            color: var(--bodyTextColor);
+            line-height: 1.5em;
+        }
+
+        .cs-back {
+            color: var(--primary);
+            font-weight: 700;
+        }
+    }
+}
+
                                 

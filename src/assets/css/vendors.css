@@ -148,3 +148,74 @@
     grid-column: span 3;
   }
 }
+/* Work order list. Rows stay empty until a private store can hold report email. */
+@media only screen and (min-width: 0rem) {
+  #vendor-work-orders {
+    padding: var(--sectionPadding);
+    background-color: #fff;
+  }
+  #vendor-work-orders .cs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1.5rem, 3vw, 2rem);
+  }
+  #vendor-work-orders .cs-content {
+    width: 100%;
+    max-width: 46.125rem;
+    text-align: left;
+  }
+  #vendor-work-orders .cs-topper {
+    color: var(--primary);
+  }
+  #vendor-work-orders .cs-title {
+    margin: 0 0 0.75rem;
+  }
+  #vendor-work-orders .cs-text {
+    margin: 0 0 1rem;
+    color: var(--bodyTextColor);
+    line-height: 1.5em;
+  }
+  #vendor-work-orders .cs-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  #vendor-work-orders .cs-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  #vendor-work-orders th,
+  #vendor-work-orders td {
+    text-align: left;
+    padding: 0.75rem 0.625rem;
+    border-bottom: 1px solid #e4e4e4;
+    color: var(--bodyTextColor);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  #vendor-work-orders th {
+    color: var(--headerColor);
+    font-weight: 700;
+  }
+  #vendor-work-orders .cs-empty {
+    color: var(--bodyTextColor);
+  }
+  #vendor-work-orders .cs-note {
+    width: 100%;
+    max-width: 46.125rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: #f6f1eb;
+    border-radius: 0.75rem;
+    color: var(--bodyTextColor);
+    line-height: 1.5em;
+  }
+  #vendor-work-orders .cs-back {
+    color: var(--primary);
+    font-weight: 700;
+  }
+}
