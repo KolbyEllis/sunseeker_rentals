@@ -1,6 +1,6 @@
 ---
 title: 'Current work orders'
-description: 'Properties assigned to a vendor, with job status and whether each job is awaiting payment or has been paid.'
+description: 'Sample layout for vendor work orders: assigned properties, a date, and whether each job is paid, awaiting payment, or overdue.'
 preloadImg: '/assets/images/cabinets2.webp'
 permalink: 'vendors/work-orders/'
 ---
@@ -20,7 +20,8 @@ permalink: 'vendors/work-orders/'
         <div class="cs-content">
             <span class="cs-topper">Vendors</span>
             <h2 class="cs-title">Assigned properties and payment status</h2>
-            <p class="cs-text">This list is meant to show the properties assigned to you, the work order, the job status, and whether that job is awaiting payment or has been paid.</p>
+            <p class="cs-text">This list is meant to show the properties assigned to you, the work order, the job status, whether that job is awaiting payment or has been paid, and a date.</p>
+            <p class="cs-text">The rows below are sample data for the layout. They are not real properties, jobs, or payments.</p>
         </div>
 
         <div class="cs-table-wrap">
@@ -31,28 +32,44 @@ permalink: 'vendors/work-orders/'
                         <th scope="col">Work order</th>
                         <th scope="col">Job status</th>
                         <th scope="col">Payment</th>
+                        <th scope="col">Date</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% if vendorWorkOrders and vendorWorkOrders.length %}
                         {% for job in vendorWorkOrders %}
                         <tr>
-                            <td>{{ job.property }}</td>
-                            <td>{{ job.workOrder }}</td>
-                            <td>{{ job.jobStatus }}</td>
-                            <td>{{ job.payment }}</td>
+                            <td data-label="Property">{{ job.property }}</td>
+                            <td data-label="Work order">{{ job.workOrder }}</td>
+                            <td data-label="Job status">
+                                {% if job.jobStatus == "Overdue" %}
+                                    <span class="cs-status cs-status-problem">{{ job.jobStatus }}</span>
+                                {% else %}
+                                    {{ job.jobStatus }}
+                                {% endif %}
+                            </td>
+                            <td data-label="Payment">
+                                {% if job.payment == "Paid" %}
+                                    <span class="cs-status cs-status-paid">{{ job.payment }}</span>
+                                {% elif job.payment == "Awaiting payment" %}
+                                    <span class="cs-status cs-status-waiting">{{ job.payment }}</span>
+                                {% else %}
+                                    {{ job.payment }}
+                                {% endif %}
+                            </td>
+                            <td data-label="Date">{{ job.date }}</td>
                         </tr>
                         {% endfor %}
                     {% else %}
                         <tr>
-                            <td class="cs-empty" colspan="4">No work orders to show.</td>
+                            <td class="cs-empty" colspan="5">No work orders to show.</td>
                         </tr>
                     {% endif %}
                 </tbody>
             </table>
         </div>
 
-        <p class="cs-note">This list stays empty on purpose. The site cannot receive AppFolio’s scheduled report emails, and it has no private store for vendor, property, and payment rows. Until both exist, assigned properties and payment state cannot appear here. There is also no vendor sign-in, and this page is public, so it cannot yet limit the list to one vendor. Resident names and phone numbers are not shown. Do not add report files to this website’s code. Anything committed here is published.</p>
+        <p class="cs-note">These rows are sample data so the layout can be reviewed. Green is paid, yellow is awaiting payment, and red is overdue on the job status. The site still cannot receive AppFolio’s scheduled report emails, and it has no private store or vendor sign-in. Resident names and phone numbers are not shown. Do not replace these samples with a real report file. Anything committed here is published.</p>
         <a class="cs-back" href="/vendors/">Back to invoice upload</a>
     </div>
 </section>

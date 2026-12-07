@@ -177,7 +177,7 @@
     }
 }
 
-/* Work order list. Rows stay empty until a private store can hold report email. */
+/* Work order list. Sample rows show the layout until a private store exists. */
 @media only screen and (min-width: 0rem) {
     #vendor-work-orders {
         padding: var(--sectionPadding);
@@ -231,7 +231,7 @@
             border-bottom: 1px solid #e4e4e4;
             color: var(--bodyTextColor);
             vertical-align: top;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
         }
 
         th {
@@ -241,6 +241,30 @@
 
         .cs-empty {
             color: var(--bodyTextColor);
+        }
+
+        .cs-status {
+            display: inline-block;
+            padding: (3/16rem) (10/16rem);
+            border-radius: (999/16rem);
+            font-weight: 700;
+            font-size: (14/16rem);
+            line-height: 1.35;
+        }
+
+        .cs-status-paid {
+            background: #e5f4ea;
+            color: #1f7a3a;
+        }
+
+        .cs-status-waiting {
+            background: #fff3cc;
+            color: #8a5a00;
+        }
+
+        .cs-status-problem {
+            background: #fde8e6;
+            color: #b42318;
         }
 
         .cs-note {
@@ -256,6 +280,48 @@
 
         .cs-back {
             color: var(--primary);
+            font-weight: 700;
+        }
+    }
+}
+
+/* Phone: five columns do not fit, so each sample row stacks with its label. */
+@media only screen and (max-width: 37.5rem) {
+    #vendor-work-orders {
+        .cs-table {
+            table-layout: auto;
+            min-width: 0;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tr {
+            display: block;
+            margin: 0 0 (16/16rem);
+            padding: (4/16rem) (16/16rem);
+            border: 1px solid #e4e4e4;
+            border-radius: (12/16rem);
+        }
+
+        td {
+            display: block;
+            width: 100%;
+            padding: (10/16rem) 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        td:last-child {
+            border-bottom: 0;
+        }
+
+        td::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: (4/16rem);
+            color: var(--headerColor);
+            font-size: (13/16rem);
             font-weight: 700;
         }
     }
