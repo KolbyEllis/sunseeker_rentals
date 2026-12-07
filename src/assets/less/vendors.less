@@ -177,7 +177,7 @@
     }
 }
 
-/* Work order list. Sample rows show the layout until a private store exists. */
+/* Work order list. Rows load only after sign-in, and are not stored in the site. */
 @media only screen and (min-width: 0rem) {
     #vendor-work-orders {
         padding: var(--sectionPadding);
@@ -282,10 +282,55 @@
             color: var(--primary);
             font-weight: 700;
         }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .cs-sign-in,
+        .cs-signed-in-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: (12/16rem) (16/16rem);
+            width: 100%;
+        }
+
+        .cs-sign-in {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cs-sign-in-button,
+        .cs-sign-out {
+            font: inherit;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            cursor: pointer;
+            border: 0;
+            border-radius: (4/16rem);
+            padding: (12/16rem) (24/16rem);
+            background-color: var(--primary);
+            color: var(--bodyTextColorWhite);
+        }
+
+        .cs-sign-out {
+            background-color: #1a1a1a;
+        }
+
+        .cs-log-title {
+            margin: (8/16rem) 0 0;
+            color: var(--headerColor);
+        }
+
+        .cs-signed-in-bar .cs-text {
+            margin: 0;
+        }
     }
 }
 
-/* Phone: five columns do not fit, so each sample row stacks with its label. */
+/* Phone: columns do not fit, so each row stacks with its label. */
 @media only screen and (max-width: 37.5rem) {
     #vendor-work-orders {
         .cs-table {
