@@ -1,0 +1,60 @@
+---
+title: 'Current work orders'
+description: 'Properties assigned to a vendor, with job status and whether each job is awaiting payment or has been paid.'
+preloadImg: '/assets/images/cabinets2.webp'
+permalink: 'vendors/work-orders/'
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/vendors.css">
+{% endblock %}
+
+{% block body %}
+
+{% include 'components/banner.html' %}
+
+<section id="vendor-work-orders">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Vendors</span>
+            <h2 class="cs-title">Assigned properties and payment status</h2>
+            <p class="cs-text">This list is meant to show the properties assigned to you, the work order, the job status, and whether that job is awaiting payment or has been paid.</p>
+        </div>
+
+        <div class="cs-table-wrap">
+            <table class="cs-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Property</th>
+                        <th scope="col">Work order</th>
+                        <th scope="col">Job status</th>
+                        <th scope="col">Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if vendorWorkOrders and vendorWorkOrders.length %}
+                        {% for job in vendorWorkOrders %}
+                        <tr>
+                            <td>{{ job.property }}</td>
+                            <td>{{ job.workOrder }}</td>
+                            <td>{{ job.jobStatus }}</td>
+                            <td>{{ job.payment }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td class="cs-empty" colspan="4">No work orders to show.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="cs-note">This list stays empty on purpose. The site cannot receive AppFolio’s scheduled report emails, and it has no private store for vendor, property, and payment rows. Until both exist, assigned properties and payment state cannot appear here. There is also no vendor sign-in, and this page is public, so it cannot yet limit the list to one vendor. Resident names and phone numbers are not shown. Do not add report files to this website’s code. Anything committed here is published.</p>
+        <a class="cs-back" href="/vendors/">Back to invoice upload</a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,6 +1,6 @@
 ---
 title: 'Vendors'
-description: 'Vendors working with SunSeeker Rentals can submit invoices securely online. Follow our file naming format and upload directly through our portal.'
+description: 'Vendors working with SunSeeker Rentals can submit invoices and open the work order list for assigned properties and payment status.'
 preloadImg: '/assets/images/cabinets2.webp'
 permalink: 'vendors/'
 eleventyNavigation:
@@ -28,7 +28,7 @@ eleventyNavigation:
         <div class="cs-content">
             <span class="cs-topper">Vendors Page</span>
             <h2 class="cs-title">Vendors Please Submit Your Invoices Below</h2>
-            <div class="cs-text">Before submitting your invoices, please name the file as your company or individual name followed by the date. Example name the file "ABC Pest Control 071015" if your company name is ABC Pest Control and you are uploading an invoice to us on 7/10/15.
+            <div class="cs-text">Before submitting your invoices, please name the file as your company or individual name followed by the date. Example name the file "ABC Pest Control 071015" if your company name is ABC Pest Control and you are uploading an invoice to us on 7/10/15. The tile beside it opens your work order list.
             </div>
         </div>
         <ul class="cs-card-group">
@@ -42,7 +42,15 @@ eleventyNavigation:
                     <img decoding="async" src="/assets/images/vendors.webp" alt="construction" width="305" height="305" aria-hidden="true">
                 </picture>
             </li>
-
+            <li class="cs-item">
+                <a href="/vendors/work-orders/" class="cs-link">
+                    <h3 class="cs-h3"><span class="cs-span">View current </span>work orders</h3>
+                </a>
+                <picture class="cs-background">
+                    <source media="(max-width: 600px)" srcset="/assets/images/vendors.webp">
+                    <source media="(min-width: 601px)" srcset="/assets/images/vendors.webp">
+                    <img decoding="async" src="/assets/images/vendors.webp" alt="" width="305" height="305" aria-hidden="true">
+                </picture>
             </li>
         </ul>
     </div>
