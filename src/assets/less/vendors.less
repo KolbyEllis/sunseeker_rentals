@@ -322,6 +322,37 @@
         .cs-signed-in-bar .cs-text {
             margin: 0;
         }
+
+        .cs-load {
+            width: 100%;
+            max-width: (738/16rem);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: (12/16rem);
+            padding: (16/16rem) (20/16rem);
+            background: #f6f1eb;
+            border-radius: (12/16rem);
+        }
+
+        .cs-load .cs-text,
+        .cs-load .cs-log-title {
+            margin: 0;
+        }
+
+        .cs-load-label {
+            display: flex;
+            flex-direction: column;
+            gap: (6/16rem);
+            color: var(--headerColor);
+            font-weight: 700;
+        }
+
+        .cs-load input[type="file"] {
+            font: inherit;
+            font-weight: 400;
+            color: var(--bodyTextColor);
+        }
     }
 }
 

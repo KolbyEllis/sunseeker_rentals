@@ -272,6 +272,33 @@
   #vendor-work-orders .cs-signed-in-bar .cs-text {
     margin: 0;
   }
+  #vendor-work-orders .cs-load {
+    width: 100%;
+    max-width: 46.125rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: #f6f1eb;
+    border-radius: 0.75rem;
+  }
+  #vendor-work-orders .cs-load .cs-text,
+  #vendor-work-orders .cs-load .cs-log-title {
+    margin: 0;
+  }
+  #vendor-work-orders .cs-load-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    color: var(--headerColor);
+    font-weight: 700;
+  }
+  #vendor-work-orders .cs-load input[type="file"] {
+    font: inherit;
+    font-weight: 400;
+    color: var(--bodyTextColor);
+  }
 }
 /* Phone: columns do not fit, so each row stacks with its label. */
 @media only screen and (max-width: 37.5rem) {
