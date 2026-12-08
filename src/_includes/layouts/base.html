@@ -8,8 +8,15 @@
                 var hash = window.location.hash || ""
                 if (hash.indexOf("invite_token=") === -1) return
                 var path = window.location.pathname
-                if (path === "/vendors/work-orders" || path === "/vendors/work-orders/") return
-                window.location.replace("/vendors/work-orders/" + window.location.search + hash)
+                var onWorkOrders = path === "/vendors/work-orders" || path === "/vendors/work-orders/"
+                var local = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+                if (local) {
+                    if (onWorkOrders) return
+                    window.location.replace("/vendors/work-orders/" + window.location.search + hash)
+                    return
+                }
+                if (window.location.hostname === "sunseekerrentals.com" && onWorkOrders) return
+                window.location.replace("https://sunseekerrentals.com/vendors/work-orders/" + window.location.search + hash)
             })()
         </script>
 

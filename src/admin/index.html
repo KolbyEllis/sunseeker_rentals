@@ -7,7 +7,11 @@
             (function () {
                 var hash = window.location.hash || ""
                 if (hash.indexOf("invite_token=") === -1) return
-                window.location.replace("/vendors/work-orders/" + window.location.search + hash)
+                var local = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+                var target = local
+                    ? "/vendors/work-orders/" + window.location.search + hash
+                    : "https://sunseekerrentals.com/vendors/work-orders/" + window.location.search + hash
+                window.location.replace(target)
             })()
         </script>
         <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
