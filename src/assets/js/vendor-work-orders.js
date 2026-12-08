@@ -101,8 +101,16 @@ function showInviteError(message) {
     show(inviteError, Boolean(message))
 }
 
+function lockInviteEmail() {
+    if (!inviteEmailInput) return
+    inviteEmailInput.readOnly = true
+    inviteEmailInput.setAttribute("readonly", "")
+    inviteEmailInput.setAttribute("aria-readonly", "true")
+    inviteEmailInput.value = inviteEmail
+}
+
 function showInviteForm() {
-    if (inviteEmailInput) inviteEmailInput.value = inviteEmail
+    lockInviteEmail()
     show(hostNote, false)
     show(signInPanel, false)
     show(signedInPanel, false)
@@ -243,6 +251,17 @@ function bindIdentity() {
     if (signOutButton) {
         signOutButton.addEventListener("click", () => {
             identity.logout()
+        })
+    }
+
+    if (inviteEmailInput) {
+        const blockEdit = (event) => event.preventDefault()
+        inviteEmailInput.addEventListener("beforeinput", blockEdit)
+        inviteEmailInput.addEventListener("paste", blockEdit)
+        inviteEmailInput.addEventListener("drop", blockEdit)
+        inviteEmailInput.addEventListener("keydown", (event) => {
+            if (event.key === "Tab") return
+            event.preventDefault()
         })
     }
 

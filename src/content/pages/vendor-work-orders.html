@@ -43,8 +43,17 @@ permalink: 'vendors/work-orders/'
             <p class="cs-text">SunSeeker Rentals has added you as a vendor. Choose a password to continue.</p>
             <label class="cs-field">
                 <span>Email</span>
-                <input id="vendor-invite-email" type="email" name="email" autocomplete="username" readonly>
+                <input id="vendor-invite-email" class="cs-email-lock" type="text" name="email" autocomplete="off" inputmode="none" spellcheck="false" readonly aria-readonly="true">
             </label>
+            <script>
+                (function () {
+                    var field = document.getElementById("vendor-invite-email")
+                    if (!field) return
+                    field.readOnly = true
+                    field.setAttribute("aria-readonly", "true")
+                    field.value = window.__sunseekerInviteEmail || ""
+                })()
+            </script>
             <label class="cs-field">
                 <span>Password</span>
                 <input id="vendor-invite-password" type="password" name="password" autocomplete="new-password" required>

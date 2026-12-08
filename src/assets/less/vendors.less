@@ -362,7 +362,13 @@
         }
 
         .cs-field input[readonly] {
+            color: var(--bodyTextColor);
+            opacity: 1;
+            -webkit-text-fill-color: var(--bodyTextColor);
             background: #f6f1eb;
+            caret-color: transparent;
+            cursor: default;
+            pointer-events: none;
         }
     }
 }
