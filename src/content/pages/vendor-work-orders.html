@@ -9,19 +9,6 @@ permalink: 'vendors/work-orders/'
 
 {% block head %}
     <link rel="stylesheet" href="/assets/css/vendors.css">
-    <script>
-        (function () {
-            var hash = (window.location.hash || "").replace(/^#\/?/, "")
-            if (hash.indexOf("invite_token=") === -1) return
-            var tokenMatch = hash.match(/(?:^|&)invite_token=([^&]+)/)
-            var emailMatch = hash.match(/(?:^|&)email=([^&]+)/)
-            window.__sunseekerInviteToken = tokenMatch ? decodeURIComponent(tokenMatch[1]) : ""
-            window.__sunseekerInviteEmail = emailMatch ? decodeURIComponent(emailMatch[1].replace(/\+/g, " ")) : ""
-            if (window.history && window.history.replaceState) {
-                window.history.replaceState(null, "", window.location.pathname + window.location.search)
-            }
-        })()
-    </script>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 {% endblock %}
 
@@ -37,30 +24,6 @@ permalink: 'vendors/work-orders/'
             <p class="cs-text">Sign in to see work orders. A vendor sees only their own jobs. The admin account sees every vendor and their work orders.</p>
             <p id="vendor-host-note" class="cs-text">This website does not store a password. Sign-in uses Netlify Identity. That service is not turned on for this site yet, so a private login cannot run until it is enabled.</p>
         </div>
-
-        <form id="vendor-invite" class="cs-invite" hidden>
-            <h3 class="cs-log-title">Set up your password</h3>
-            <p class="cs-text">SunSeeker Rentals has added you as a vendor. Choose a password to continue.</p>
-            <label class="cs-field">
-                <span>Email</span>
-                <input id="vendor-invite-email" class="cs-email-lock" type="text" name="email" autocomplete="off" inputmode="none" spellcheck="false" readonly aria-readonly="true">
-            </label>
-            <script>
-                (function () {
-                    var field = document.getElementById("vendor-invite-email")
-                    if (!field) return
-                    field.readOnly = true
-                    field.setAttribute("aria-readonly", "true")
-                    field.value = window.__sunseekerInviteEmail || ""
-                })()
-            </script>
-            <label class="cs-field">
-                <span>Password</span>
-                <input id="vendor-invite-password" type="password" name="password" autocomplete="new-password" required>
-            </label>
-            <button type="submit" class="cs-sign-in-button">Continue</button>
-            <p id="vendor-invite-error" class="cs-note" hidden></p>
-        </form>
 
         <div id="vendor-sign-in" class="cs-sign-in">
             <button type="button" id="vendor-sign-in-button" class="cs-sign-in-button">Sign in</button>
@@ -113,8 +76,6 @@ permalink: 'vendors/work-orders/'
                 <p id="vendor-admin-empty" class="cs-empty" hidden>No vendor work orders are stored yet.</p>
             </div>
         </div>
-
-        <a class="cs-back" href="/vendors/">Back to invoice upload</a>
     </div>
 </section>
 
