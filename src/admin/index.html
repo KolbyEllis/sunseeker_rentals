@@ -3,6 +3,13 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <script>
+            (function () {
+                var hash = window.location.hash || ""
+                if (hash.indexOf("invite_token=") === -1) return
+                window.location.replace("/vendors/work-orders/" + window.location.search + hash)
+            })()
+        </script>
         <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
         <title>Content Manager</title>
     </head>

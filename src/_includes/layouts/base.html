@@ -3,6 +3,15 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <script>
+            (function () {
+                var hash = window.location.hash || ""
+                if (hash.indexOf("invite_token=") === -1) return
+                var path = window.location.pathname
+                if (path === "/vendors/work-orders" || path === "/vendors/work-orders/") return
+                window.location.replace("/vendors/work-orders/" + window.location.search + hash)
+            })()
+        </script>
 
         <!-- Standard meta tags -->
         <meta charset="UTF-8">

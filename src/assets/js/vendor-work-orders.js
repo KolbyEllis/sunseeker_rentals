@@ -1,3 +1,12 @@
+const inviteToken = window.__sunseekerInviteToken || ""
+const inviteEmail = window.__sunseekerInviteEmail || ""
+let inviteFinished = false
+
+const inviteForm = document.querySelector("#vendor-invite")
+const inviteEmailInput = document.querySelector("#vendor-invite-email")
+const invitePasswordInput = document.querySelector("#vendor-invite-password")
+const inviteError = document.querySelector("#vendor-invite-error")
+const hostNote = document.querySelector("#vendor-host-note")
 const signInPanel = document.querySelector("#vendor-sign-in")
 const signedInPanel = document.querySelector("#vendor-signed-in")
 const signInButton = document.querySelector("#vendor-sign-in-button")
@@ -86,7 +95,29 @@ function renderOrders(body, orders, includeVendor) {
     })
 }
 
+function showInviteError(message) {
+    if (!inviteError) return
+    inviteError.textContent = message || ""
+    show(inviteError, Boolean(message))
+}
+
+function showInviteForm() {
+    if (inviteEmailInput) inviteEmailInput.value = inviteEmail
+    show(hostNote, false)
+    show(signInPanel, false)
+    show(signedInPanel, false)
+    show(inviteForm, true)
+    show(ownList, false)
+    show(adminLog, false)
+}
+
 function showSignedOut() {
+    if (inviteToken && !inviteFinished) {
+        showInviteForm()
+        return
+    }
+    show(inviteForm, false)
+    show(hostNote, true)
     show(signInPanel, true)
     show(signedInPanel, false)
     show(ownList, false)
@@ -116,6 +147,8 @@ async function loadOrders(user) {
 }
 
 async function showSignedIn(user) {
+    show(inviteForm, false)
+    show(hostNote, false)
     show(signInPanel, false)
     show(signedInPanel, true)
     if (signedInAs) {
@@ -171,7 +204,15 @@ function bindIdentity() {
         return
     }
 
+    let identityApi = null
+
     identity.on("init", (user) => {
+        identityApi = identity.gotrue
+        if (inviteToken && !inviteFinished) {
+            identity.close()
+            showInviteForm()
+            return
+        }
         if (user) {
             showSignedIn(user)
         } else {
@@ -189,6 +230,7 @@ function bindIdentity() {
     })
 
     identity.on("error", () => {
+        if (inviteToken && !inviteFinished) return
         setStatus("Sign-in failed. Netlify Identity may still be turned off for this site.")
     })
 
@@ -203,15 +245,57 @@ function bindIdentity() {
             identity.logout()
         })
     }
+
+    if (inviteForm) {
+        inviteForm.addEventListener("submit", async (event) => {
+            event.preventDefault()
+            if (!inviteToken) return
+            const password = invitePasswordInput ? invitePasswordInput.value : ""
+            const submitButton = inviteForm.querySelector("button")
+            if (submitButton) submitButton.disabled = true
+            showInviteError("")
+            if (!identityApi) {
+                showInviteError("Sign-in is still loading. Try again in a moment.")
+                if (submitButton) submitButton.disabled = false
+                return
+            }
+            try {
+                const user = await identityApi.acceptInvite(inviteToken, password, true)
+                inviteFinished = true
+                if (invitePasswordInput) invitePasswordInput.value = ""
+                if (window.location.pathname !== "/vendors/work-orders/") {
+                    window.location.assign("/vendors/work-orders/")
+                    return
+                }
+                await showSignedIn(user)
+            } catch (error) {
+                const detail = error && (error.message || (error.json && (error.json.msg || error.json.error_description)))
+                if (typeof detail === "string" && /password/i.test(detail)) {
+                    showInviteError("Choose a longer password and try again.")
+                } else {
+                    showInviteError("That invite link could not be completed. Ask SunSeeker Rentals to send a new invite.")
+                }
+            } finally {
+                if (submitButton) submitButton.disabled = false
+            }
+        })
+    }
 }
 
 async function start() {
-    showSignedOut()
+    if (inviteToken) {
+        showInviteForm()
+    } else {
+        showSignedOut()
+    }
     const enabled = await identityEnabled()
     if (!enabled) {
-        setStatus(
-            "A private sign-in cannot run on this host yet. Netlify Identity is not turned on, and this website does not store a password."
-        )
+        const message = "A private sign-in cannot run on this host yet. Netlify Identity is not turned on, and this website does not store a password."
+        if (inviteToken) {
+            showInviteError(message)
+        } else {
+            setStatus(message)
+        }
     }
     bindIdentity()
 }
