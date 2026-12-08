@@ -11,6 +11,11 @@ const ownEmpty = document.querySelector("#vendor-own-empty")
 const adminLog = document.querySelector("#vendor-admin-log")
 const adminBody = document.querySelector("#vendor-admin-body")
 const adminEmpty = document.querySelector("#vendor-admin-empty")
+const loadButton = document.querySelector("#vendor-load-reports")
+const loadStatus = document.querySelector("#vendor-load-status")
+const workOrderFile = document.querySelector("#vendor-work-order-file")
+const billFile = document.querySelector("#vendor-bill-file")
+let signedInUser = null
 
 function show(element, visible) {
     if (!element) return
@@ -88,11 +93,111 @@ function renderOrders(body, orders, includeVendor) {
 }
 
 function showSignedOut() {
+    signedInUser = null
     show(hostNote, true)
     show(signInPanel, true)
     show(signedInPanel, false)
     show(ownList, false)
     show(adminLog, false)
+    setLoadStatus("")
+}
+
+function setLoadStatus(message) {
+    if (!loadStatus) return
+    loadStatus.textContent = message || ""
+    show(loadStatus, Boolean(message))
+}
+
+function readFile(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result || ""))
+        reader.onerror = () => reject(new Error("That file could not be read."))
+        reader.readAsText(file)
+    })
+}
+
+function accessToken(user) {
+    if (user && typeof user.jwt === "function") return user.jwt()
+    return Promise.resolve(user && user.token && user.token.access_token)
+}
+
+function chunksOf(orders) {
+    const chunks = []
+    let current = []
+    let size = 2
+    orders.forEach((order) => {
+        const piece = JSON.stringify(order)
+        if (current.length && size + piece.length > 350000) {
+            chunks.push(current)
+            current = []
+            size = 2
+        }
+        current.push(order)
+        size += piece.length + 1
+    })
+    if (!chunks.length || current.length) chunks.push(current)
+    return chunks
+}
+
+function uploadId() {
+    const bytes = new Uint8Array(16)
+    crypto.getRandomValues(bytes)
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")
+}
+
+async function postChunk(user, id, part, parts, orders) {
+    const token = await accessToken(user)
+    const response = await fetch("/.netlify/functions/work-orders-load", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${token || ""}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ uploadId: id, part, parts, orders })
+    })
+    const body = await response.json().catch(() => ({}))
+    if (!response.ok) {
+        throw new Error(body.error || "The reports could not be saved.")
+    }
+    return body
+}
+
+async function loadReports() {
+    const user = signedInUser
+    if (!user || !loadButton) return
+    const work = workOrderFile && workOrderFile.files && workOrderFile.files[0]
+    const bill = billFile && billFile.files && billFile.files[0]
+    if (!work || !bill) {
+        setLoadStatus("Choose both the work order CSV and the bill detail CSV.")
+        return
+    }
+    const parser = window.vendorWorkOrderReports
+    if (!parser || typeof parser.ordersFromTexts !== "function") {
+        setLoadStatus("The report reader did not load.")
+        return
+    }
+
+    loadButton.disabled = true
+    setLoadStatus("Reading the files in this browser.")
+    try {
+        const rows = parser.ordersFromTexts(await readFile(work), await readFile(bill))
+        const chunks = chunksOf(rows)
+        const id = uploadId()
+        for (let part = 0; part < chunks.length; part += 1) {
+            setLoadStatus(`Saving ${rows.length} work orders.`)
+            await postChunk(user, id, part, chunks.length, chunks[part])
+        }
+        if (workOrderFile) workOrderFile.value = ""
+        if (billFile) billFile.value = ""
+        setLoadStatus(`Saved ${rows.length} work orders.`)
+        await showSignedIn(user)
+        setLoadStatus(`Saved ${rows.length} work orders.`)
+    } catch (error) {
+        setLoadStatus(error && error.message ? error.message : "The reports could not be saved.")
+    } finally {
+        loadButton.disabled = false
+    }
 }
 
 async function identityEnabled() {
@@ -118,6 +223,7 @@ async function loadOrders(user) {
 }
 
 async function showSignedIn(user) {
+    signedInUser = user
     show(hostNote, false)
     show(signInPanel, false)
     show(signedInPanel, true)
@@ -209,6 +315,17 @@ function bindIdentity() {
 }
 
 async function start() {
+    const loadForm = document.querySelector("#vendor-admin-load")
+    if (loadForm) {
+        loadForm.addEventListener("submit", (event) => {
+            event.preventDefault()
+        })
+    }
+    if (loadButton) {
+        loadButton.addEventListener("click", () => {
+            loadReports()
+        })
+    }
     showSignedOut()
     const enabled = await identityEnabled()
     if (!enabled) {

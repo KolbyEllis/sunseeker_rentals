@@ -56,6 +56,18 @@ permalink: 'vendors/work-orders/'
             </div>
 
             <div id="vendor-admin-log" hidden>
+                <form id="vendor-admin-load" class="cs-load">
+                    <h3 class="cs-log-title">Load reports</h3>
+                    <p class="cs-text">Choose the work order CSV and the bill detail CSV from the SunSeeker Vendor Work Log email. Names, email, phone, and instructions are removed in this browser before the list is saved.</p>
+                    <label class="cs-load-label" for="vendor-work-order-file">Work order CSV
+                        <input id="vendor-work-order-file" type="file" accept=".csv,text/csv">
+                    </label>
+                    <label class="cs-load-label" for="vendor-bill-file">Bill detail CSV
+                        <input id="vendor-bill-file" type="file" accept=".csv,text/csv">
+                    </label>
+                    <button type="button" id="vendor-load-reports" class="cs-sign-in-button">Load reports</button>
+                    <p id="vendor-load-status" class="cs-text" hidden></p>
+                </form>
                 <h3 class="cs-log-title">All vendors</h3>
                 <p class="cs-text">This log lists every vendor and that vendor’s work orders. Green is paid. Yellow is awaiting payment after the job is done. Red is overdue, and that job is not finished.</p>
                 <div class="cs-table-wrap">
@@ -79,6 +91,7 @@ permalink: 'vendors/work-orders/'
     </div>
 </section>
 
+<script src="/assets/js/work-order-report-parse.js"></script>
 <script src="/assets/js/vendor-work-orders.js"></script>
 
 {% endblock %}

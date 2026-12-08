@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict")
 const zlib = require("node:zlib")
-const { ordersFromFiles } = require("./work-order-reports")
+const { ordersFromFiles } = require("./work-order-files")
+const { ordersFromTexts } = require("./work-order-browser")
 const { loadStoredOrders } = require("../functions/work-orders")
 
 const now = new Date("2026-12-07T19:00:00Z")
@@ -156,6 +157,9 @@ async function main() {
     assert.equal(packed.includes("secret instructions"), false)
     assert.equal(packed.includes("Owner Draw"), false)
     assert.equal(packed.includes("19500-1"), false)
+
+    const fromText = ordersFromTexts(workOrderCsv, billCsv, now)
+    assert.deepEqual(fromText, orders)
 
     const paid = orders.find((order) => order.workOrder === "19608-1")
     assert.deepEqual(paid, {

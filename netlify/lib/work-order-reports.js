@@ -1,4 +1,3 @@
-const { tablesFromFile } = require("./work-order-sheet")
 const { coerceDate, formatDay, isRecentDay, parseDay, presentOrder } = require("./work-order-rows")
 
 function normalizeHeader(value) {
@@ -156,22 +155,19 @@ function buildWorkOrders(workRecords, billRecords, now = new Date()) {
     })
 }
 
-function ordersFromFiles(files, now = new Date()) {
+function ordersFromMatrices(matrices, now = new Date()) {
     const workRecords = []
     const billRecords = []
     let sawWorkOrders = false
-    ;(files || []).forEach((file) => {
-        const tables = tablesFromFile(file.content, file.filename)
-        tables.forEach((matrix) => {
-            if (!matrix.length) return
-            const kind = matrixKind(matrix[headerRowIndex(matrix)])
-            const records = recordsFromMatrix(matrix)
-            if (kind === "bills") billRecords.push(...records)
-            else if (kind === "workOrders") {
-                sawWorkOrders = true
-                workRecords.push(...records)
-            }
-        })
+    ;(matrices || []).forEach((matrix) => {
+        if (!matrix || !matrix.length) return
+        const kind = matrixKind(matrix[headerRowIndex(matrix)])
+        const records = recordsFromMatrix(matrix)
+        if (kind === "bills") billRecords.push(...records)
+        else if (kind === "workOrders") {
+            sawWorkOrders = true
+            workRecords.push(...records)
+        }
     })
     if (!sawWorkOrders) {
         throw new Error("The Work Order report was not recognized. It needs a work order number and a status column.")
@@ -181,5 +177,5 @@ function ordersFromFiles(files, now = new Date()) {
 
 module.exports = {
     buildWorkOrders,
-    ordersFromFiles
+    ordersFromMatrices
 }
