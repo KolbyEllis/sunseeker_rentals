@@ -1,6 +1,6 @@
 ---
 title: 'Current work orders'
-description: 'Sample layout for vendor work orders: assigned properties, a date, and whether each job is paid, awaiting payment, or overdue.'
+description: 'Sign in to see work orders. Vendors see only their own jobs. The admin account sees every vendor.'
 preloadImg: '/assets/images/cabinets2.webp'
 permalink: 'vendors/work-orders/'
 ---
@@ -9,6 +9,7 @@ permalink: 'vendors/work-orders/'
 
 {% block head %}
     <link rel="stylesheet" href="/assets/css/vendors.css">
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 {% endblock %}
 
 {% block body %}
@@ -20,62 +21,67 @@ permalink: 'vendors/work-orders/'
         <div class="cs-content">
             <span class="cs-topper">Vendors</span>
             <h2 class="cs-title">Assigned properties and payment status</h2>
-            <p class="cs-text">This list is meant to show the properties assigned to you, the work order, one status, and a date.</p>
-            <p class="cs-text">The rows below are sample data for the layout. They are not real properties, jobs, or payments. Each row has one state: paid, awaiting payment after the job is done, or overdue because the job is not finished.</p>
+            <p class="cs-text">Sign in to see work orders. A vendor sees only their own jobs. The admin account sees every vendor and their work orders.</p>
+            <p class="cs-text">This website does not store a password. Sign-in uses Netlify Identity. That service is not turned on for this site yet, so a private login cannot run until it is enabled.</p>
         </div>
 
-        <div class="cs-table-wrap">
-            <table class="cs-table">
-                <thead>
-                    <tr>
-                        <th scope="col">Property</th>
-                        <th scope="col">Work order</th>
-                        <th scope="col">Job status</th>
-                        <th scope="col">Payment</th>
-                        <th scope="col">Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% if vendorWorkOrders and vendorWorkOrders.length %}
-                        {% for job in vendorWorkOrders %}
-                        <tr>
-                            <td data-label="Property">{{ job.property }}</td>
-                            <td data-label="Work order">{{ job.workOrder }}</td>
-                            <td data-label="Job status">
-                                {% if job.jobStatus == "Overdue" %}
-                                    <span class="cs-status cs-status-problem">{{ job.jobStatus }}</span>
-                                {% else %}
-                                    {{ job.jobStatus }}
-                                {% endif %}
-                            </td>
-                            <td data-label="Payment">
-                                {% if job.jobStatus == "Overdue" %}
-                                    —
-                                {% elif job.payment == "Paid" %}
-                                    <span class="cs-status cs-status-paid">{{ job.payment }}</span>
-                                {% elif job.payment == "Awaiting payment" %}
-                                    <span class="cs-status cs-status-waiting">{{ job.payment }}</span>
-                                {% elif job.payment %}
-                                    {{ job.payment }}
-                                {% else %}
-                                    —
-                                {% endif %}
-                            </td>
-                            <td data-label="Date">{{ job.date }}</td>
-                        </tr>
-                        {% endfor %}
-                    {% else %}
-                        <tr>
-                            <td class="cs-empty" colspan="5">No work orders to show.</td>
-                        </tr>
-                    {% endif %}
-                </tbody>
-            </table>
+        <div id="vendor-sign-in" class="cs-sign-in">
+            <button type="button" id="vendor-sign-in-button" class="cs-sign-in-button">Sign in</button>
+            <p id="vendor-auth-status" class="cs-note" hidden></p>
         </div>
 
-        <p class="cs-note">These rows are sample data so the layout can be reviewed. Green is paid. Yellow is awaiting payment, and that job is already done. Red is overdue, and that job is not finished. A row is never both overdue and awaiting payment. The site still cannot receive AppFolio’s scheduled report emails, and it has no private store or vendor sign-in. Resident names and phone numbers are not shown. Do not replace these samples with a real report file. Anything committed here is published.</p>
+        <div id="vendor-signed-in" hidden>
+            <div class="cs-signed-in-bar">
+                <p id="vendor-signed-in-as" class="cs-text"></p>
+                <button type="button" id="vendor-sign-out" class="cs-sign-out">Sign out</button>
+            </div>
+
+            <div id="vendor-own-list" hidden>
+                <h3 class="cs-log-title">Your work orders</h3>
+                <div class="cs-table-wrap">
+                    <table class="cs-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Property</th>
+                                <th scope="col">Work order</th>
+                                <th scope="col">Job status</th>
+                                <th scope="col">Payment</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendor-own-body"></tbody>
+                    </table>
+                </div>
+                <p id="vendor-own-empty" class="cs-empty" hidden>No work orders are stored for this vendor yet.</p>
+            </div>
+
+            <div id="vendor-admin-log" hidden>
+                <h3 class="cs-log-title">All vendors</h3>
+                <p class="cs-text">This log lists every vendor and that vendor’s work orders. Green is paid. Yellow is awaiting payment after the job is done. Red is overdue, and that job is not finished.</p>
+                <div class="cs-table-wrap">
+                    <table class="cs-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Vendor</th>
+                                <th scope="col">Property</th>
+                                <th scope="col">Work order</th>
+                                <th scope="col">Job status</th>
+                                <th scope="col">Payment</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendor-admin-body"></tbody>
+                    </table>
+                </div>
+                <p id="vendor-admin-empty" class="cs-empty" hidden>No vendor work orders are stored yet.</p>
+            </div>
+        </div>
+
+        <p class="cs-note">Work order rows are not published in this website. There is no vendor list to show until a private store is connected, and there is no password in this repository. Resident names and phone numbers are not shown.</p>
         <a class="cs-back" href="/vendors/">Back to invoice upload</a>
     </div>
 </section>
+
+<script src="/assets/js/vendor-work-orders.js"></script>
 
 {% endblock %}
