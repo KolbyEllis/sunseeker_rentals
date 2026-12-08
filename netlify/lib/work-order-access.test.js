@@ -40,6 +40,32 @@ assert.deepEqual(
     ["South Electric"]
 )
 
+const cased = accessFor({ app_metadata: { vendor: "north plumbing" } }, orders)
+assert.deepEqual(
+    cased.orders.map((order) => order.workOrder),
+    ["WO-1"]
+)
+
+const scheduled = accessFor(
+    { app_metadata: { roles: ["admin"] } },
+    [
+        {
+            vendor: "North Plumbing",
+            property: "3 Private Lane",
+            workOrder: "WO-3",
+            jobStatus: "Scheduled",
+            payment: "Awaiting payment",
+            date: "Dec 1, 2026",
+            residentName: "must not leak",
+            instructions: "must not leak"
+        }
+    ]
+)
+assert.equal(scheduled.orders[0].jobStatus, "Overdue")
+assert.equal(scheduled.orders[0].payment, "")
+assert.equal(scheduled.orders[0].residentName, undefined)
+assert.equal(JSON.stringify(scheduled).includes("must not leak"), false)
+
 const unlinked = accessFor({ email: "person@example.com" }, orders)
 assert.equal(unlinked.unlinked, true)
 assert.deepEqual(unlinked.orders, [])
