@@ -13,6 +13,8 @@ const configServer = require("./src/config/server");
 const filterPostDate = require("./src/config/postDate");
 const { sortHomes } = require("./src/config/sortHomes");
 const { DateTime } = require("luxon");
+const fs = require("node:fs");
+const path = require("node:path");
 const isProduction = configServer.isProduction;
 
 
@@ -85,6 +87,18 @@ module.exports = function (eleventyConfig) {
     });
     eleventyConfig.addPassthroughCopy("./src/admin");
     eleventyConfig.addPassthroughCopy("./src/_redirects");
+    // Netlify Identity reads this file from the live site. Keep the Go template tokens intact.
+    eleventyConfig.addPassthroughCopy({
+        "./email-templates/vendor-invite.html": "email/vendor-invite.html"
+    });
+    eleventyConfig.on("eleventy.after", () => {
+        const destDir = path.join("public", "email")
+        fs.mkdirSync(destDir, { recursive: true })
+        fs.copyFileSync(
+            path.join("email-templates", "vendor-invite.html"),
+            path.join(destDir, "vendor-invite.html")
+        )
+    });
     /**=====================================================================
                               END PASSTHROUGHS
     =======================================================================*/
