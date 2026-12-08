@@ -4,6 +4,8 @@
  * A vendor match is the vendor name on the account, not a password.
  */
 
+const { presentOrder } = require("./work-order-rows")
+
 function rolesOf(user) {
     const roles = user && user.app_metadata && user.app_metadata.roles
     return Array.isArray(roles) ? roles : []
@@ -18,19 +20,12 @@ function isAdmin(user) {
     return rolesOf(user).includes("admin")
 }
 
-function publicOrder(order) {
-    return {
-        vendor: order.vendor || "",
-        property: order.property || "",
-        workOrder: order.workOrder || "",
-        jobStatus: order.jobStatus || "",
-        payment: order.jobStatus === "Overdue" ? "" : order.payment || "",
-        date: order.date || ""
-    }
+function sameVendor(orderVendor, accountVendor) {
+    return orderVendor.trim().toLowerCase() === accountVendor.trim().toLowerCase()
 }
 
 function accessFor(user, orders) {
-    const list = Array.isArray(orders) ? orders.map(publicOrder) : []
+    const list = Array.isArray(orders) ? orders.map(presentOrder) : []
 
     if (isAdmin(user)) {
         return {
@@ -53,7 +48,7 @@ function accessFor(user, orders) {
         role: "vendor",
         vendor,
         unlinked: false,
-        orders: list.filter((order) => order.vendor === vendor)
+        orders: list.filter((order) => sameVendor(order.vendor, vendor))
     }
 }
 

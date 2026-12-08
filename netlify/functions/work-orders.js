@@ -1,8 +1,38 @@
 const { accessFor } = require("../lib/work-order-access")
+const { STORE_KEY, STORE_NAME, recentOrders } = require("../lib/work-order-rows")
 
-// Work orders stay out of the website repository. This list is empty until a
-// private store is connected. Do not commit report rows here.
-const WORK_ORDERS = []
+// Rows live in a private Netlify Blobs store. Do not commit report files here.
+function unwrapStored(stored) {
+    if (Array.isArray(stored)) return stored
+    if (stored && Array.isArray(stored.orders)) return stored.orders
+    return []
+}
+
+function blobsUnconfigured(error) {
+    return Boolean(
+        error &&
+            (error.name === "MissingBlobsEnvironmentError" ||
+                /not been configured to use Netlify Blobs/i.test(String(error.message || "")))
+    )
+}
+
+async function loadStoredOrders(now = new Date()) {
+    let getStore
+    try {
+        ;({ getStore } = require("@netlify/blobs"))
+    } catch (error) {
+        return []
+    }
+
+    try {
+        const store = getStore({ name: STORE_NAME, consistency: "strong" })
+        const stored = await store.get(STORE_KEY, { type: "json" })
+        return recentOrders(unwrapStored(stored), now)
+    } catch (error) {
+        if (blobsUnconfigured(error)) return []
+        throw error
+    }
+}
 
 function json(statusCode, body) {
     return {
@@ -56,5 +86,13 @@ exports.handler = async function handler(event) {
     }
 
     const user = await userResponse.json()
-    return json(200, accessFor(user, WORK_ORDERS))
+    let orders
+    try {
+        orders = await loadStoredOrders()
+    } catch (error) {
+        return json(503, { error: "Work orders are not available" })
+    }
+    return json(200, accessFor(user, orders))
 }
+
+exports.loadStoredOrders = loadStoredOrders
