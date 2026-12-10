@@ -1,0 +1,64 @@
+#rental-cities {
+  padding: var(--sectionPadding);
+  background: #f7f4ef;
+}
+
+#rental-cities .cs-container {
+  width: 100%;
+  max-width: 80rem;
+  margin: auto;
+}
+
+#rental-cities .cs-title {
+  max-width: 16ch;
+}
+
+#rental-cities .rental-cities__list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+#rental-cities .rental-cities__list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border: 1px solid #e4dfd6;
+  border-left: 4px solid var(--primary);
+  border-radius: 0.5rem;
+  color: var(--headerColor);
+  text-decoration: none;
+}
+
+#rental-cities .rental-cities__list a:hover {
+  border-color: var(--primary);
+}
+
+#rental-cities .rental-cities__name {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+#rental-cities .rental-cities__count {
+  color: var(--bodyTextColor);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@media only screen and (min-width: 40rem) {
+  #rental-cities .rental-cities__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media only screen and (min-width: 64rem) {
+  #rental-cities .rental-cities__list {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

@@ -14,6 +14,7 @@ eleventyNavigation:
 {% block head %}
     <link rel="stylesheet" href="/assets/css/local.css"/>
     <link rel="stylesheet" href="/assets/css/critical.css"/>
+    <link rel="stylesheet" href="/assets/css/home-rental-cities.css"/>
 
     <!-- Script for Netlify Identity -->
     <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
@@ -359,6 +360,31 @@ eleventyNavigation:
         </div>
     </div>
 </section>
-                                
+
+<!-- ============================================ -->
+<!--              Houses for Rent                 -->
+<!-- ============================================ -->
+
+{% if postedRentalCities.length %}
+<section id="rental-cities">
+    <div class="cs-container">
+        <span class="cs-topper">Current Listings</span>
+        <h2 class="cs-title">Houses for Rent</h2>
+        <p class="cs-text">
+            Browse the cities where a house is listed right now.
+        </p>
+        <ul class="rental-cities__list">
+            {% for city in postedRentalCities %}
+                <li>
+                    <a href="/houses-for-rent/{{ city.slug }}/">
+                        <span class="rental-cities__name">Houses for Rent in {{ city.name }}, AZ</span>
+                        <span class="rental-cities__count">{% if city.homes.length == 1 %}1 house available{% else %}{{ city.homes.length }} houses available{% endif %}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endif %}
 
 {% endblock %}
