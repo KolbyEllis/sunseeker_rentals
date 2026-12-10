@@ -88,6 +88,30 @@ eleventyNavigation:
   </a>
 </div>-->
 
+{% if postedRentalCities.length %}
+<section id="posted-houses">
+  <h2 class="cs-title">Houses Available Now</h2>
+  <ul class="posted-houses">
+    {% for city in postedRentalCities %}
+      {% for home in city.homes %}
+        {% if home.currentlyPosted %}
+        <li>
+          <a href="/homes/{{ home.slug }}/">{{ home.address }}</a>
+          {% if home.rent %}
+          <p>{{ home.rent }} / month</p>
+          {% endif %}
+          {% if home.beds %}
+          <p>{{ home.beds }} bedroom{% if home.beds != "1" and home.beds != 1 %}s{% endif %}</p>
+          {% endif %}
+          <p><a href="/houses-for-rent/{{ city.slug }}/">Houses for rent in {{ city.name }}, AZ</a></p>
+        </li>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <!-- Listing Embed -->
 <div id="listing-wrapper">
   <script type='text/javascript' charset='utf-8'>
