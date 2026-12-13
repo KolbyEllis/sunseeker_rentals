@@ -44,7 +44,7 @@
     "appfolioId": "37e18679-4561-4b40-aac5-9d94cfc4abf3",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/37e18679-4561-4b40-aac5-9d94cfc4abf3",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:24.989Z",
+    "lastSyncedAt": "2026-12-13T11:41:02.597Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=37e18679-4561-4b40-aac5-9d94cfc4abf3&source=Website",
     "unpostedAt": "2026-11-04T23:12:21.193Z"
   },
@@ -97,7 +97,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/25e9e479-4ee8-4696-a7db-d977c659663f",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=25e9e479-4ee8-4696-a7db-d977c659663f&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:23.124Z"
+    "lastSyncedAt": "2026-12-13T11:41:00.595Z"
   },
   {
     "slug": "2515-n-148th-dr-goodyear-az-85395",
@@ -128,6 +128,58 @@
     "currentlyPosted": false,
     "lastSyncedAt": "2026-11-27T16:07:57.062Z",
     "unpostedAt": "2026-11-28T01:04:59.136Z"
+  },
+  {
+    "slug": "4273-n-150th-ave-goodyear-az-85395",
+    "address": "4273 N 150th Ave, Goodyear, AZ 85395",
+    "city": "Goodyear",
+    "marketingTitle": "Beautiful Spacious Home in Palm Valley!",
+    "description": "Welcome to the Beautiful Spacious Home in Palm Valley, located in Goodyear, AZ. This stunning property boasts four generously sized bedrooms and 3.5 well-appointed bathrooms. The master bedroom is conveniently situated downstairs, offering easy accessibility and privacy. The Kitchen has granite countertops and upgraded cabinets, adding a touch of elegance and sophistication. The eat-in kitchen is a dream come true for those who love to cook and entertain, providing ample space for dining and socializing. The wood flooring in the living/dining and Master bedroom enhances its aesthetic appeal but also ensures easy maintenance. This home is a perfect blend of style, comfort, and convenience, waiting for you to make it your own. Close to shopping centers, restaurants, and entertainment options. Front yard landscaping Maintenace included, Backyard Maintenace landscaping is tenants' responsibility. Owner prefers No Pets but might accept 1 small dog only, NO Cats! Tenant must provide proof of tenant insurance that covers their tenancy dates. 12-month minimum lease term. $20 monthly admin fee. $2500 Security Deposit, $400 Cleaning Deposit, $400 Non-refundable pet cleaning fee. 650 minimum credit score required.",
+    "beds": "4",
+    "baths": "3.5",
+    "sqft": "3008",
+    "rent": "$2,600",
+    "rentalTerms": [
+      "Rent: $2,600",
+      "Security Deposit: $2,500",
+      "Available Now"
+    ],
+    "petPolicy": [
+      "Cats not allowed",
+      "Small dogs allowed"
+    ],
+    "photos": [
+      "https://images.cdn.appfolio.com/sunseeker/images/133b022e-0241-494d-a550-3b7b7468fc76/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/d19fd7ed-40f3-4f8e-8e85-1e92cc33027b/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/d676af80-4a04-4c8e-a302-b76f6db40658/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/30e52742-b93d-4bd8-a1d9-1e2a6083612c/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/2a768ca1-0bd0-4749-9713-b0354ae0c063/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/a3ca9e54-0bbe-4430-a0dc-b9b94973f0e6/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/d4c906d4-df4b-4958-aaef-64b5d724bfa0/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/7895dd72-79bf-4b82-8910-a2ab52f38888/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/7b5ced1f-7a8f-4f30-a57e-5b36456bf2a5/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/cb1d0893-fdec-44cd-9b55-7f015ee86dde/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/f6501254-ee5e-4b00-8537-3616b0dd12f9/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/57be8f48-a8e6-41fd-acaf-2e172d42ad63/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/a5c84cff-7114-4097-830f-f627cf101c9e/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/ae5e4bb4-fdb8-48c5-b4ea-f3e665b6d465/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/6cf4aa69-815f-4f1e-ab44-b84a74dfd766/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/8b2ff0d6-2263-4849-ab05-b2f45c2036da/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/af9c7f38-d5f9-47cb-b030-332e37ba0066/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/aeb86314-15d2-45e6-a477-ff61d3eee83f/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/37f7ca8a-de4e-4f7b-9a63-e78a6ddfe385/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/b66e6363-0dfe-4ca9-82a9-b496680ce3d5/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/0f262dc0-a7d0-42cf-a308-cf784945e383/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/16cbd18e-6bc2-4e21-a83b-6163804ab4ae/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/3354b244-0605-420b-8b77-bcef2f932292/large.jpg",
+      "https://images.cdn.appfolio.com/sunseeker/images/40a24943-b563-4aea-b20d-5e6c36ca26d9/large.jpg"
+    ],
+    "photoCount": 24,
+    "appfolioId": "e4eb8640-c256-427a-9330-5d7842870eb0",
+    "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/e4eb8640-c256-427a-9330-5d7842870eb0",
+    "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=e4eb8640-c256-427a-9330-5d7842870eb0&source=Website",
+    "currentlyPosted": true,
+    "lastSyncedAt": "2026-12-13T11:40:57.349Z"
   },
   {
     "slug": "12785-n-151st-dr-surprise-az-85379",
@@ -261,7 +313,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/69900809-e598-417c-af5b-d3259bd26caa",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=69900809-e598-417c-af5b-d3259bd26caa&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:20.894Z"
+    "lastSyncedAt": "2026-12-13T11:40:58.107Z"
   },
   {
     "slug": "17709-n-167th-dr-surprise-az-85374",
@@ -309,7 +361,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/a4572ca6-bf22-485b-9b8f-692160530ddd",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=a4572ca6-bf22-485b-9b8f-692160530ddd&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:22.791Z"
+    "lastSyncedAt": "2026-12-13T11:41:00.190Z"
   },
   {
     "slug": "27156-n-169th-dr-surprise-az-85387",
@@ -558,7 +610,7 @@
     "appfolioId": "e3e28ea5-fa22-4fff-9674-37fd432259ea",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/e3e28ea5-fa22-4fff-9674-37fd432259ea",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:22.374Z",
+    "lastSyncedAt": "2026-12-13T11:40:59.764Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=e3e28ea5-fa22-4fff-9674-37fd432259ea&source=Website"
   },
   {
@@ -926,7 +978,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/19d5598c-309c-4059-8a07-61959fd64d05",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=19d5598c-309c-4059-8a07-61959fd64d05&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:21.680Z"
+    "lastSyncedAt": "2026-12-13T11:40:58.979Z"
   },
   {
     "slug": "5074-s-251st-dr-buckeye-az-85326",
@@ -1197,7 +1249,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/e3ed241b-9e78-49da-8f00-294e1a54cbfb",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=e3ed241b-9e78-49da-8f00-294e1a54cbfb&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:22.041Z"
+    "lastSyncedAt": "2026-12-13T11:40:59.372Z"
   },
   {
     "slug": "18572-w-cottontail-ln-wittman-az-85361",
@@ -1366,7 +1418,7 @@
     "appfolioId": "3001aab4-c18a-4a95-9978-0e8df7bb05da",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/3001aab4-c18a-4a95-9978-0e8df7bb05da",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:26.012Z",
+    "lastSyncedAt": "2026-12-13T11:41:03.827Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=3001aab4-c18a-4a95-9978-0e8df7bb05da&source=Website"
   },
   {
@@ -1474,7 +1526,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/0170d27f-c48a-4d76-8113-373448fd56a1",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=0170d27f-c48a-4d76-8113-373448fd56a1&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:25.319Z"
+    "lastSyncedAt": "2026-12-13T11:41:03.043Z"
   },
   {
     "slug": "12523-w-estero-ln-litchfield-park-az-85340",
@@ -1714,7 +1766,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/afc8c317-b9a3-4e6e-b30a-671b477c38f8",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=afc8c317-b9a3-4e6e-b30a-671b477c38f8&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:23.987Z"
+    "lastSyncedAt": "2026-12-13T11:41:01.424Z"
   },
   {
     "slug": "12213-w-flanagan-st-avondale-az-85323",
@@ -1779,7 +1831,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/4e2591c8-cfee-44ae-ad1d-c337690a6a5f",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=4e2591c8-cfee-44ae-ad1d-c337690a6a5f&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:20.535Z"
+    "lastSyncedAt": "2026-12-13T11:40:57.691Z"
   },
   {
     "slug": "12933-w-fleetwood-ln-glendale-az-85307",
@@ -2258,7 +2310,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/c10941c8-32db-4e08-ace3-7988923cfb5d",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=c10941c8-32db-4e08-ace3-7988923cfb5d&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:25.658Z"
+    "lastSyncedAt": "2026-12-13T11:41:03.481Z"
   },
   {
     "slug": "15857-w-moreland-st-goodyear-az-85338",
@@ -2443,7 +2495,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/863b3801-cacc-404b-8183-3861e4175749",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=863b3801-cacc-404b-8183-3861e4175749&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:23.591Z"
+    "lastSyncedAt": "2026-12-13T11:41:00.996Z"
   },
   {
     "slug": "10454-w-pasadena-ave-glendale-az-85307",
@@ -2550,7 +2602,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/2ce04fa8-f41a-4f63-9ebd-fda1bbc7a35a",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=2ce04fa8-f41a-4f63-9ebd-fda1bbc7a35a&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:21.227Z"
+    "lastSyncedAt": "2026-12-13T11:40:58.554Z"
   },
   {
     "slug": "24564-w-st-catherine-ave-buckeye-az-85326",
@@ -2606,7 +2658,7 @@
     "appfolioId": "70627650-29ad-4a27-826b-f2651a040457",
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/70627650-29ad-4a27-826b-f2651a040457",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:24.654Z",
+    "lastSyncedAt": "2026-12-13T11:41:02.244Z",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=70627650-29ad-4a27-826b-f2651a040457&source=Website",
     "unpostedAt": "2026-11-03T22:54:14.201Z"
   },
@@ -2670,7 +2722,7 @@
     "appfolioUrl": "https://sunseeker.appfolio.com/listings/detail/818bdb44-d087-4d20-97cb-79d92b084750",
     "applyUrl": "https://sunseeker.appfolio.com/listings/rental_applications/new?listable_uid=818bdb44-d087-4d20-97cb-79d92b084750&source=Website",
     "currentlyPosted": true,
-    "lastSyncedAt": "2026-12-12T21:33:24.317Z"
+    "lastSyncedAt": "2026-12-13T11:41:01.822Z"
   },
   {
     "slug": "13410-w-watson-lane-surprise-az-85379",
